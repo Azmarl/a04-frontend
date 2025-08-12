@@ -1,0 +1,43 @@
+/* src/assets/index.css */
+
+/* Tailwind CSS 基础指令，必须保留 */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 以下是您自定义的全局 CSS 样式。
+   我们移除了 body 上的 @apply 语法，
+   并将其替换为等效的标准 CSS 属性。
+*/
+
+html, body, #app {
+  margin: 0; /* 对应 m-0 */
+  padding: 0; /* 对应 p-0 */
+  height: 100%; /* 对应 h-full */
+  width: 100%; /* 对应 w-full */
+  
+  /* font-sans 对应： */
+  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; 
+  /* 注意：这里我使用了 Tailwind 默认的 sans 字体栈，
+     如果您的项目有特定字体要求，请替换为您的字体栈。
+     您之前在 App.vue 中使用的是 "Inter", -apple-system, ... 等，
+     如果您希望保持一致，可以替换为：
+     font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  */
+  
+  /* text-brand-gray-darkest 对应： */
+  color: #2c3e50; /* 这是您 App.vue 中已有的默认字体颜色，我沿用了这个值。
+                     如果 'brand-gray-darkest' 有特定颜色值，请替换。*/
+  
+  /* antialiased 对应： */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* 其他之前在 App.vue 中设置的全局样式也可以合并到这里 */
+  box-sizing: border-box; /* 确保所有元素都使用盒模型 */
+}
+
+/* 确保所有元素都使用盒模型 (重复一次，以防万一，但通常在 html, body, #app 上设置一次即可) */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
